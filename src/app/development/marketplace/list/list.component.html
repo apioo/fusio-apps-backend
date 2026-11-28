@@ -4,11 +4,10 @@
 <div class="row">
   <div class="col-4">
     <div class="card">
-      <div class="card-header">Bundle</div>
+      <div class="card-header">Action</div>
       <div class="card-body">
-        <p>Browse and install bundles from the Fusio marketplace. A bundle contains action, schema, event, cronjob and
-        trigger configurations which you can install to solve specific use cases.</p>
-        <a [routerLink]="['/', 'marketplace', 'bundle']" class="btn btn-primary">Bundles</a>
+        <p>Browse and install actions from the Fusio marketplace.</p>
+        <a [routerLink]="['/', 'marketplace', 'action']" class="btn btn-primary">Actions</a>
       </div>
     </div>
   </div>
@@ -19,6 +18,16 @@
         <p>Browse and install apps from the Fusio marketplace. An app is a small javascript based app which works with the
           Fusio API like the developer portal. By default all apps are installed under <code>public/apps</code>.</p>
         <a [routerLink]="['/', 'marketplace', 'app']" class="btn btn-primary">Apps</a>
+      </div>
+    </div>
+  </div>
+  <div class="col-4">
+    <div class="card">
+      <div class="card-header">Bundle</div>
+      <div class="card-body">
+        <p>Browse and install bundles from the Fusio marketplace. A bundle contains action, schema, event, cronjob and
+          trigger configurations which you can install to solve specific use cases.</p>
+        <a [routerLink]="['/', 'marketplace', 'bundle']" class="btn btn-primary">Bundles</a>
       </div>
     </div>
   </div>
