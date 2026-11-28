@@ -1,44 +1,49 @@
 
 <h1>Marketplace</h1>
 
-<div class="row">
-  <div class="col-4">
-    <div class="card">
-      <div class="card-header">Action</div>
-      <div class="card-body">
-        <p>Browse and install actions from the Fusio marketplace.</p>
-        <a [routerLink]="['/', 'marketplace', 'action']" class="btn btn-primary">Actions</a>
-      </div>
+<div class="marketplace-hero">
+  <p class="lead">Extend your Fusio instance with ready-made building blocks. Pick a category, browse what the community
+    has published and install it locally with a single click.</p>
+</div>
+
+<div class="row g-4">
+  <div class="col-12 col-md-6 col-xl-4">
+    <a [routerLink]="['/', 'marketplace', 'action']" class="market-card">
+      <span class="market-icon bg-action"><i class="bi bi-lightning-charge"></i></span>
+      <h2>Actions</h2>
+      <p>Reusable pieces of business logic, like connecting to a database, calling an external API or sending a mail.
+        Use them to build your operations.</p>
+      <span class="market-link">Browse actions <i class="bi bi-arrow-right"></i></span>
+    </a>
+  </div>
+  <div class="col-12 col-md-6 col-xl-4">
+    <a [routerLink]="['/', 'marketplace', 'app']" class="market-card">
+      <span class="market-icon bg-app"><i class="bi bi-window-stack"></i></span>
+      <h2>Apps</h2>
+      <p>Small JavaScript apps which work with the Fusio API, like the developer portal. Apps are installed under
+        <code>public/apps</code>.</p>
+      <span class="market-link">Browse apps <i class="bi bi-arrow-right"></i></span>
+    </a>
+  </div>
+  <div class="col-12 col-md-6 col-xl-4">
+    <a [routerLink]="['/', 'marketplace', 'bundle']" class="market-card">
+      <span class="market-icon bg-bundle"><i class="bi bi-box-seam"></i></span>
+      <h2>Bundles</h2>
+      <p>Complete solutions for a specific use case. A bundle contains actions, schemas, events, cronjobs and triggers
+        which are installed together.</p>
+      <span class="market-link">Browse bundles <i class="bi bi-arrow-right"></i></span>
+    </a>
+  </div>
+</div>
+
+<div class="market-submit mt-4">
+  <div class="market-submit-text">
+    <i class="bi bi-cloud-upload"></i>
+    <div>
+      <strong>Share your own work</strong>
+      <div class="text-body-secondary">Created something useful on your local Fusio instance? Package it as a bundle and
+        submit it to the marketplace.</div>
     </div>
   </div>
-  <div class="col-4">
-    <div class="card">
-      <div class="card-header">App</div>
-      <div class="card-body">
-        <p>Browse and install apps from the Fusio marketplace. An app is a small javascript based app which works with the
-          Fusio API like the developer portal. By default all apps are installed under <code>public/apps</code>.</p>
-        <a [routerLink]="['/', 'marketplace', 'app']" class="btn btn-primary">Apps</a>
-      </div>
-    </div>
-  </div>
-  <div class="col-4">
-    <div class="card">
-      <div class="card-header">Bundle</div>
-      <div class="card-body">
-        <p>Browse and install bundles from the Fusio marketplace. A bundle contains action, schema, event, cronjob and
-          trigger configurations which you can install to solve specific use cases.</p>
-        <a [routerLink]="['/', 'marketplace', 'bundle']" class="btn btn-primary">Bundles</a>
-      </div>
-    </div>
-  </div>
-  <div class="col-4">
-    <div class="card">
-      <div class="card-header">Submit</div>
-      <div class="card-body">
-        <p>If you want to submit bundles from your local Fusio instance to the marketplace you can create and submit
-          bundles at the following panel.</p>
-        <a [routerLink]="['/', 'bundle']" class="btn btn-primary">Submit</a>
-      </div>
-    </div>
-  </div>
+  <a [routerLink]="['/', 'bundle']" class="btn btn-outline-primary">Submit a bundle</a>
 </div>
