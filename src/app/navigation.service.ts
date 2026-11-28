@@ -41,7 +41,7 @@ export class NavigationService {
           "children": [
             {
               "title": "Dashboard",
-              "icon": "bi-tablet",
+              "icon": "bi-speedometer2",
               "path": "/dashboard",
               "scope": "backend.dashboard"
             },
@@ -59,7 +59,7 @@ export class NavigationService {
             },
             {
               "title": "Schema",
-              "icon": "bi-star",
+              "icon": "bi-braces",
               "path": "/schema",
               "scope": "backend.schema"
             },
@@ -83,7 +83,7 @@ export class NavigationService {
             },
             {
               "title": "Trigger",
-              "icon": "bi-disc",
+              "icon": "bi-lightning-charge",
               "path": "/trigger",
               "scope": "backend.trigger"
             },
@@ -107,13 +107,13 @@ export class NavigationService {
             },
             {
               "title": "Specification",
-              "icon": "bi-file-medical",
+              "icon": "bi-file-earmark-text",
               "path": "/specification",
               "scope": "backend.specification"
             },
             {
               "title": "Generator",
-              "icon": "bi-cpu",
+              "icon": "bi-gear-wide-connected",
               "path": "/generator",
               "scope": "backend.generator"
             },
@@ -149,7 +149,7 @@ export class NavigationService {
             },
             {
               "title": "Scope",
-              "icon": "bi-bag",
+              "icon": "bi-key",
               "path": "/scope",
               "scope": "backend.scope"
             },
@@ -161,7 +161,7 @@ export class NavigationService {
             },
             {
               "title": "Rate",
-              "icon": "bi-filter",
+              "icon": "bi-speedometer",
               "path": "/rate",
               "scope": "backend.rate"
             },
@@ -179,7 +179,7 @@ export class NavigationService {
             },
             {
               "title": "Webhook",
-              "icon": "bi-calendar-plus",
+              "icon": "bi-send",
               "path": "/webhook",
               "scope": "backend.webhook"
             }
@@ -190,9 +190,21 @@ export class NavigationService {
           "visible": false,
           "children": [
             {
-              "title": "Log",
-              "icon": "bi-briefcase",
-              "path": "/log",
+              "title": "Request",
+              "icon": "bi-arrow-up-right-square",
+              "path": "/log/request",
+              "scope": "backend.log"
+            },
+            {
+              "title": "Error",
+              "icon": "bi-exclamation-triangle",
+              "path": "/log/error",
+              "scope": "backend.log"
+            },
+            {
+              "title": "Message",
+              "icon": "bi-envelope",
+              "path": "/log/message",
               "scope": "backend.log"
             },
             {
@@ -202,14 +214,8 @@ export class NavigationService {
               "scope": "backend.statistic"
             },
             {
-              "title": "Error",
-              "icon": "bi-bell",
-              "path": "/error",
-              "scope": "backend.log"
-            },
-            {
               "title": "Token",
-              "icon": "bi-file-earmark-binary",
+              "icon": "bi-coin",
               "path": "/token",
               "scope": "backend.app"
             }
@@ -221,13 +227,13 @@ export class NavigationService {
           "children": [
             {
               "title": "Plan",
-              "icon": "bi-hdd",
+              "icon": "bi-credit-card",
               "path": "/plan",
               "scope": "backend.plan"
             },
             {
               "title": "Transaction",
-              "icon": "bi bi-wallet",
+              "icon": "bi-wallet2",
               "path": "/transaction",
               "scope": "backend.transaction"
             }
@@ -239,7 +245,7 @@ export class NavigationService {
           "children": [
             {
               "title": "Category",
-              "icon": "bi-record",
+              "icon": "bi-folder2",
               "path": "/category",
               "scope": "backend.category"
             },
@@ -257,7 +263,7 @@ export class NavigationService {
             },
             {
               "title": "Identity",
-              "icon": "bi-file-person",
+              "icon": "bi-person-badge",
               "path": "/identity",
               "scope": "backend.identity"
             },
@@ -275,7 +281,7 @@ export class NavigationService {
             },
             {
               "title": "Audit",
-              "icon": "bi-camera-video",
+              "icon": "bi-journal-check",
               "path": "/audit",
               "scope": "backend.audit"
             },

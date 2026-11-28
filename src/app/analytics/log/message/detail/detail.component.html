@@ -1,6 +1,7 @@
 
 <h1>
-  <a (click)="doList()">Error</a> /
+  Log /
+  <a (click)="doList()">Message</a> /
   {{selected()?.message}}
 </h1>
 
@@ -8,7 +9,8 @@
 
 @if (selected(); as selected) {
   <div class="btn-group" role="group">
-    <a [routerLink]="['/', 'log', selected.logId]" class="btn btn-secondary fusio-btn-back">Log</a>
+    <a (click)="doList()" class="btn btn-secondary fusio-btn-back">Back</a>
+    <a [routerLink]="['/', 'log', 'request', selected.logId]" class="btn btn-secondary fusio-btn-request">Request</a>
   </div>
   <div class="float-end">
     <button type="button" (click)="jsonView.set(!jsonView())" class="btn btn-outline-secondary fusio-btn-json">JSON</button>
@@ -16,20 +18,20 @@
   @if (!jsonView()) {
     <div class="fusio-detail">
       <div class="row">
+        <div class="col-lg-2 fw-bold">Level</div>
+        <div class="col-lg-10"><app-log-level [level]="selected.level"></app-log-level></div>
+      </div>
+      <div class="row">
         <div class="col-lg-2 fw-bold">Message</div>
         <div class="col-lg-10">{{selected.message}}</div>
       </div>
       <div class="row">
-        <div class="col-lg-2 fw-bold">File</div>
-        <div class="col-lg-10">{{selected.file}}</div>
+        <div class="col-lg-2 fw-bold">Context</div>
+        <div class="col-lg-10"><pre>{{selected.context|json}}</pre></div>
       </div>
       <div class="row">
-        <div class="col-lg-2 fw-bold">Line</div>
-        <div class="col-lg-10">{{selected.line}}</div>
-      </div>
-      <div class="row">
-        <div class="col-lg-2 fw-bold">Trace</div>
-        <div class="col-lg-10"><pre>{{selected.trace}}</pre></div>
+        <div class="col-lg-2 fw-bold">Insert-Date</div>
+        <div class="col-lg-10">{{selected.insertDate|date:'short'}}</div>
       </div>
     </div>
   }

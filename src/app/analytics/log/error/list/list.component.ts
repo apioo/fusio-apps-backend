@@ -1,12 +1,12 @@
 import {Component} from '@angular/core';
 import {ErrorService, List, MessageComponent, SearchComponent} from "ngx-fusio-sdk";
 import {BackendLogError} from "fusio-sdk";
-import {LogErrorService} from "../../../services/log-error.service";
+import {ErrorService as LogErrorService} from "../../../../services/log/error.service";
 import {ActivatedRoute, Router} from "@angular/router";
 import {NgbPagination} from "@ng-bootstrap/ng-bootstrap";
 
 @Component({
-  selector: 'app-error-list',
+  selector: 'app-log-error-list',
   templateUrl: './list.component.html',
   imports: [
     MessageComponent,

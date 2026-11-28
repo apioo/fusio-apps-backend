@@ -1,8 +1,8 @@
 import {Component, Input, OnInit, signal} from '@angular/core';
 import {NgbActiveModal} from "@ng-bootstrap/ng-bootstrap";
-import {OperationService} from "../../../services/operation.service";
-import {AppService} from "../../../services/app.service";
-import {UserService} from "../../../services/user.service";
+import {OperationService} from "../../../../services/operation.service";
+import {AppService} from "../../../../services/app.service";
+import {UserService} from "../../../../services/user.service";
 import {FormAutocompleteComponent} from "ngx-fusio-sdk";
 import {FormsModule} from "@angular/forms";
 

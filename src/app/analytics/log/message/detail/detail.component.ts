@@ -1,31 +1,34 @@
 import {Component} from '@angular/core';
 import {Detail, ErrorService, MessageComponent} from "ngx-fusio-sdk";
-import {BackendLogError} from "fusio-sdk";
+import {BackendLogMessage} from "fusio-sdk";
 import {ActivatedRoute, Router, RouterLink} from "@angular/router";
-import {LogErrorService} from "../../../services/log-error.service";
 import {EditorComponent} from "ngx-monaco-editor-v2";
 import {FormsModule} from "@angular/forms";
-import {JsonPipe} from "@angular/common";
+import {DatePipe, JsonPipe} from "@angular/common";
+import {MessageService} from "../../../../services/log/message.service";
+import {LogLevel} from "../../../../shared/log-level/log-level";
 
 @Component({
-  selector: 'app-error-detail',
+  selector: 'app-log-message-detail',
   templateUrl: './detail.component.html',
   imports: [
     RouterLink,
     MessageComponent,
     EditorComponent,
     FormsModule,
-    JsonPipe
+    JsonPipe,
+    DatePipe,
+    LogLevel
   ],
   styleUrls: ['./detail.component.css']
 })
-export class DetailComponent extends Detail<BackendLogError> {
+export class DetailComponent extends Detail<BackendLogMessage> {
 
-  constructor(private service: LogErrorService, route: ActivatedRoute, router: Router, error: ErrorService) {
+  constructor(private service: MessageService, route: ActivatedRoute, router: Router, error: ErrorService) {
     super(route, router, error);
   }
 
-  protected getService(): LogErrorService {
+  protected getService(): MessageService {
     return this.service;
   }
 

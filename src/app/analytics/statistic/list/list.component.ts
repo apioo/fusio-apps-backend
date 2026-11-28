@@ -1,7 +1,7 @@
 import {Component, computed, OnInit, signal} from '@angular/core';
 import {ActivatedRoute, Router} from "@angular/router";
 import {ChartOptions, Converter, PieChartOptions} from "../converter";
-import {FilterComponent} from "../../log/filter/filter.component";
+import {FilterComponent} from "../../log/request/filter/filter.component";
 import {NgbModal} from "@ng-bootstrap/ng-bootstrap";
 import {HelpService} from "ngx-fusio-sdk";
 import {ApiService} from "../../../api.service";

@@ -1,13 +1,13 @@
 import {Component, computed, signal} from '@angular/core';
 import {ErrorService, List, MessageComponent, SearchComponent} from "ngx-fusio-sdk";
-import {BackendLog} from "fusio-sdk";
 import {ActivatedRoute, Router} from "@angular/router";
-import {LogService} from "../../../services/log.service";
 import {NgbModal, NgbPagination} from "@ng-bootstrap/ng-bootstrap";
 import {FilterComponent} from "../filter/filter.component";
+import {BackendLogRequest} from "fusio-sdk";
+import {RequestService} from "../../../../services/log/request.service";
 
 @Component({
-  selector: 'app-log-list',
+  selector: 'app-log-request-list',
   templateUrl: './list.component.html',
   imports: [
     MessageComponent,
@@ -16,7 +16,7 @@ import {FilterComponent} from "../filter/filter.component";
   ],
   styleUrls: ['./list.component.css']
 })
-export class ListComponent extends List<BackendLog> {
+export class ListComponent extends List<BackendLogRequest> {
 
   filter = signal<Array<any>>([
     undefined,
@@ -54,7 +54,7 @@ export class ListComponent extends List<BackendLog> {
     return query;
   });
 
-  constructor(private service: LogService, private modalService: NgbModal, route: ActivatedRoute, router: Router, error: ErrorService) {
+  constructor(private service: RequestService, private modalService: NgbModal, route: ActivatedRoute, router: Router, error: ErrorService) {
     super(route, router, error);
   }
 
@@ -78,7 +78,7 @@ export class ListComponent extends List<BackendLog> {
     });
   }
 
-  protected getService(): LogService {
+  protected getService(): RequestService {
     return this.service;
   }
 

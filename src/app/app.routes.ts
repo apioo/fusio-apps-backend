@@ -84,11 +84,13 @@ import {FormComponent as FormForm} from "./consumer/form/form/form.component";
 import {ListComponent as WebhookList} from "./consumer/webhook/list/list.component";
 import {DetailComponent as WebhookDetail} from "./consumer/webhook/detail/detail.component";
 import {FormComponent as WebhookForm} from "./consumer/webhook/form/form.component";
-import {ListComponent as LogList} from "./analytics/log/list/list.component";
-import {DetailComponent as LogDetail} from "./analytics/log/detail/detail.component";
+import {ListComponent as LogRequestList} from "./analytics/log/request/list/list.component";
+import {DetailComponent as LogRequestDetail} from "./analytics/log/request/detail/detail.component";
+import {ListComponent as LogErrorList} from "./analytics/log/error/list/list.component";
+import {DetailComponent as LogErrorDetail} from "./analytics/log/error/detail/detail.component";
+import {ListComponent as LogMessageList} from "./analytics/log/message/list/list.component";
+import {DetailComponent as LogMessageDetail} from "./analytics/log/message/detail/detail.component";
 import {ListComponent as StatisticList} from "./analytics/statistic/list/list.component";
-import {ListComponent as ErrorList} from "./analytics/error/list/list.component";
-import {DetailComponent as ErrorDetail} from "./analytics/error/detail/detail.component";
 import {ListComponent as TokenList} from "./analytics/token/list/list.component";
 import {DetailComponent as TokenDetail} from "./analytics/token/detail/detail.component";
 import {ListComponent as PlanList} from "./monetization/plan/list/list.component";
@@ -176,10 +178,11 @@ export const routes: Routes = [
   { path: 'form', canActivate: [isAuthenticated], children: EntityRoute.getAll(FormList, FormDetail, FormForm) },
   { path: 'webhook', canActivate: [isAuthenticated], children: EntityRoute.getAll(WebhookList, WebhookDetail, WebhookForm) },
 
-  { path: 'log', canActivate: [isAuthenticated], children: EntityRoute.getAll(LogList, LogDetail) },
+  { path: 'log/request', canActivate: [isAuthenticated], children: EntityRoute.getAll(LogRequestList, LogRequestDetail) },
+  { path: 'log/error', canActivate: [isAuthenticated], children: EntityRoute.getAll(LogErrorList, LogErrorDetail) },
+  { path: 'log/message', canActivate: [isAuthenticated], children: EntityRoute.getAll(LogMessageList, LogMessageDetail) },
   { path: 'statistic', component: StatisticList, canActivate: [isAuthenticated] },
   { path: 'statistic/:statistic', component: StatisticList, canActivate: [isAuthenticated] },
-  { path: 'error', canActivate: [isAuthenticated], children: EntityRoute.getAll(ErrorList, ErrorDetail) },
   { path: 'token', canActivate: [isAuthenticated], children: EntityRoute.getAll(TokenList, TokenDetail) },
 
   { path: 'plan', canActivate: [isAuthenticated], children: EntityRoute.getAll(PlanList, PlanDetail, PlanForm) },

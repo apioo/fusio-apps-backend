@@ -1,13 +1,6 @@
 import {Injectable} from '@angular/core';
 import {FusioService, Service} from "ngx-fusio-sdk";
-import {
-  BackendAction,
-  BackendActionCreate,
-  BackendActionUpdate,
-  BackendLogError,
-  CommonCollection,
-  CommonMessage
-} from "fusio-sdk";
+import {BackendLogError, CommonCollection, CommonMessage} from "fusio-sdk";
 
 @Injectable({
   providedIn: 'root'
@@ -19,31 +12,31 @@ export class ErrorService extends Service<BackendLogError> {
   }
 
   async getAll(parameters: Array<any>): Promise<CommonCollection<BackendLogError>> {
-    return this.fusio.getClient().backend().log().getAllErrors(...parameters);
+    return this.fusio.getClient().backend().log().error().getAll(...parameters);
   }
 
   async get(id: string): Promise<BackendLogError> {
-    return this.fusio.getClient().backend().log().getError(id);
+    return this.fusio.getClient().backend().log().error().get(id);
   }
 
-  async create(entity: BackendAction): Promise<CommonMessage> {
+  async create(entity: BackendLogError): Promise<CommonMessage> {
     return {};
   }
 
-  async update(entity: BackendAction): Promise<CommonMessage> {
+  async update(entity: BackendLogError): Promise<CommonMessage> {
     return {};
   }
 
-  async delete(entity: BackendAction): Promise<CommonMessage> {
+  async delete(entity: BackendLogError): Promise<CommonMessage> {
     return {};
   }
 
-  newEntity(): BackendAction {
+  newEntity(): BackendLogError {
     return {};
   }
 
   getLink(): Array<string> {
-    return ['/', 'log'];
+    return ['/', 'log', 'error'];
   }
 
 }

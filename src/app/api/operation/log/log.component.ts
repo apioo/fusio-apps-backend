@@ -1,7 +1,7 @@
 import {Component, input, Input, OnInit, signal} from '@angular/core';
 import {NgbActiveModal} from "@ng-bootstrap/ng-bootstrap";
 import {Router} from "@angular/router";
-import {BackendLog, BackendLogCollection, BackendOperation, CommonMessage} from "fusio-sdk";
+import {BackendLogRequest, BackendLogRequestCollection, BackendOperation, CommonMessage} from "fusio-sdk";
 import {ApiService} from "../../../api.service";
 import {ErrorService, MessageComponent} from "ngx-fusio-sdk";
 
@@ -17,7 +17,7 @@ export class LogComponent implements OnInit {
 
   operation = input.required<BackendOperation>();
 
-  logs = signal<BackendLogCollection|undefined>(undefined);
+  logs = signal<BackendLogRequestCollection|undefined>(undefined);
 
   response = signal<CommonMessage|undefined>(undefined);
 
@@ -25,16 +25,16 @@ export class LogComponent implements OnInit {
 
   async ngOnInit(): Promise<void> {
     try {
-      const logs = await this.fusio.getClient().backend().log().getAll(0, 16, '', undefined, undefined, this.operation().id)
+      const logs = await this.fusio.getClient().backend().log().request().getAll(0, 16, '', undefined, undefined, this.operation().id)
       this.logs.set(logs);
     } catch (error) {
       this.response.set(this.error.convert(error));
     }
   }
 
-  detail(log: BackendLog) {
+  detail(log: BackendLogRequest) {
     this.modal.close();
-    this.router.navigate(['/log', log.id]);
+    this.router.navigate(['/log', 'request', log.id]);
   }
 
 }

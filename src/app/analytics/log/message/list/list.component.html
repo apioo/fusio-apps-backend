@@ -1,30 +1,32 @@
 
-<h1>Log</h1>
+<h1>
+  Log /
+  Message
+</h1>
 
 <fusio-message [response]="response()"></fusio-message>
 
 <fusio-search
   [searchTerm]="search()"
   (search)="doSearch(1, $event)"
-  (newClick)="openFilterDialog()"
-  placeholder="log"
-  helpPath="analytics/log/">
+  placeholder="message"
+  helpPath="analytics/message/">
 </fusio-search>
 <table class="table table-striped">
   <thead>
   <tr>
-    <th style="width:50px">Method</th>
-    <th style="width:70%">Path</th>
-    <th style="width:30%">IP</th>
+    <th style="width:80px">Level</th>
+    <th style="width:80%">Message</th>
+    <th style="width:200px">Insert-Date</th>
     <th></th>
   </tr>
   </thead>
   <tbody>
   @for (entry of entries(); track entry.id) {
     <tr>
-      <td><span class="badge text-bg-dark fusio-operation-http-method">{{entry.method}}</span></td>
-      <td><code class="fusio-operation-http-path">{{entry.path}}</code></td>
-      <td>{{entry.ip}}</td>
+      <td><app-log-level [level]="entry.level"></app-log-level></td>
+      <td>{{entry.message}}</td>
+      <td>{{entry.insertDate|date:'short'}}</td>
       <td>
         <div class="btn-group" role="group">
           <a (click)="doDetail(entry.id)" class="btn btn-primary"><i class="bi bi-search"></i></a>
